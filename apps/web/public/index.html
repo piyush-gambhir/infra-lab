@@ -45,21 +45,6 @@
         </nav>
         <div class="pitch">
           <div>
-            <small
-              ><svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="m18 16 4-4-4-4" />
-                <path d="m6 8-4 4 4 4" />
-                <path d="m14.5 4-5 16" /></svg
-              >Docker Compose · Open source</small
-            >
             <h1>Spin up a local stack</h1>
             <p>
               Start databases, caches and observability services from individual
@@ -96,93 +81,11 @@
               ></a>
             </div>
           </div>
-          <div
-            role="group"
-            class="showcase terminal"
-            aria-label="Interactive preview"
-          >
-            <div class="surface">
-              <div class="chrome">
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
-                  <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
-                  <line x1="6" x2="6.01" y1="6" y2="6" />
-                  <line x1="6" x2="6.01" y1="18" y2="18" /></svg
-                ><strong>Infra Lab</strong><small>Sample</small>
-              </div>
-              <div class="stage" aria-live="polite">
-                <div class="scene">
-                  <small
-                    ><svg
-                      aria-hidden="true"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.8"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="M12 19h8" />
-                      <path d="m4 17 6-6-6-6" />
-                    </svg>
-                    Database</small
-                  ><b>PostgreSQL</b><code>databases/postgresql</code
-                  ><code><em>$</em> docker compose up</code>
-                </div>
-                <div class="scene" hidden>
-                  <small
-                    ><svg
-                      aria-hidden="true"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.8"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="M12 19h8" />
-                      <path d="m4 17 6-6-6-6" />
-                    </svg>
-                    Cache</small
-                  ><b>Redis</b><code>caches/redis</code
-                  ><code><em>$</em> docker compose up</code>
-                </div>
-                <div class="scene" hidden>
-                  <small
-                    ><svg
-                      aria-hidden="true"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.8"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="M12 19h8" />
-                      <path d="m4 17 6-6-6-6" />
-                    </svg>
-                    Queue</small
-                  ><b>Kafka</b><code>messaging-queues/kafka</code
-                  ><code><em>$</em> docker compose up</code>
-                </div>
-              </div>
-              <div class="switch" role="group" aria-label="Preview options">
-                <button aria-pressed="true">Database</button
-                ><button aria-pressed="false">Cache</button
-                ><button aria-pressed="false">Queue</button>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
+      <a class="print-scene" href="#preview"
+        ><span><strong>Local services</strong>Try the preview</span></a
+      >
       <div class="partners">
         <span
           ><img
@@ -220,13 +123,115 @@
       </div>
     </header>
     <main class="wrap">
-      <div class="story">
-        <h2>Pick a service for your next experiment</h2>
-        <p>
-          Each service lives in its own directory. Review the configuration
-          there before bringing it up, especially the exposed ports, volumes and
-          credentials.
-        </p>
+      <div id="preview">
+        <div class="story">
+          <small
+            ><svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m18 16 4-4-4-4" />
+              <path d="m6 8-4 4 4 4" />
+              <path d="m14.5 4-5 16" /></svg
+            >Docker Compose · Open source</small
+          >
+          <h2>Pick a service for your next experiment</h2>
+          <p>
+            Each service lives in its own directory. Review the configuration
+            there before bringing it up, especially the exposed ports, volumes
+            and credentials.
+          </p>
+        </div>
+        <div
+          role="group"
+          class="showcase terminal"
+          aria-label="Interactive preview"
+        >
+          <div class="surface">
+            <div class="chrome">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+                <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+                <line x1="6" x2="6.01" y1="6" y2="6" />
+                <line x1="6" x2="6.01" y1="18" y2="18" /></svg
+              ><strong>Infra Lab</strong><small>Sample</small>
+            </div>
+            <div class="stage" aria-live="polite">
+              <div class="scene">
+                <small
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 19h8" />
+                    <path d="m4 17 6-6-6-6" />
+                  </svg>
+                  Database</small
+                ><b>PostgreSQL</b><code>databases/postgresql</code
+                ><code><em>$</em> docker compose up</code>
+              </div>
+              <div class="scene" hidden>
+                <small
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 19h8" />
+                    <path d="m4 17 6-6-6-6" />
+                  </svg>
+                  Cache</small
+                ><b>Redis</b><code>caches/redis</code
+                ><code><em>$</em> docker compose up</code>
+              </div>
+              <div class="scene" hidden>
+                <small
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 19h8" />
+                    <path d="m4 17 6-6-6-6" />
+                  </svg>
+                  Queue</small
+                ><b>Kafka</b><code>messaging-queues/kafka</code
+                ><code><em>$</em> docker compose up</code>
+              </div>
+            </div>
+            <div class="switch" role="group" aria-label="Preview options">
+              <button aria-pressed="true">Database</button
+              ><button aria-pressed="false">Cache</button
+              ><button aria-pressed="false">Queue</button>
+            </div>
+          </div>
+        </div>
       </div>
       <section id="examples">
         <div>
