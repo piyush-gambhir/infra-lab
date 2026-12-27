@@ -43,3 +43,10 @@ Feel free to submit pull requests or open issues for improvements, new tools, or
 ## License
 
 MIT License
+
+## Website workspace
+
+The product site lives in [`apps/web`](apps/web). From the repository root, run
+`make web-dev` for a local preview on port 3000 (Python 3 and npm), or
+`make web-check` to check the scripts and links and build the static site in
+`apps/web/.output` with Node.js. The website has no runtime dependencies.
