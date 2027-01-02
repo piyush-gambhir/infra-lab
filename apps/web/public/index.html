@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Infra Lab | Spin up a local stack</title>
+    <meta
+      name="description"
+      content="Start databases, caches and observability services from individual Docker Compose projects. Choose only the services you need."
+    />
+    <link rel="stylesheet" href="site.css" />
+    <script defer src="site.js"></script>
+  </head>
+  <body id="top" style="--tone: #b7d0ff">
+    <header>
+      <div class="wrap">
+        <nav aria-label="Main">
+          <a href="#top" class="brand"
+            ><svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+              <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+              <line x1="6" x2="6.01" y1="6" y2="6" />
+              <line x1="6" x2="6.01" y1="18" y2="18" /></svg
+            >Infra Lab</a
+          >
+          <a href="#examples">Examples</a><a href="#setup">Setup</a>
+          <a href="https://github.com/piyush-gambhir/infra-lab#readme">Docs</a
+          ><a href="https://github.com/piyush-gambhir/infra-lab"
+            ><img
+              class="mark"
+              src="brands/github.png"
+              alt=""
+              width="24"
+              height="24"
+            />GitHub</a
+          >
+        </nav>
+        <div class="pitch">
+          <div>
+            <h1>Spin up a local stack</h1>
+            <p>
+              Start databases, caches and observability services from individual
+              Docker Compose projects. Choose only the services you need.
+            </p>
+            <div class="actions">
+              <a class="action" href="#setup"
+                >Get started
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" /></svg
+              ></a>
+              <a href="https://github.com/piyush-gambhir/infra-lab#readme"
+                >Read docs
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M7 7h10v10" />
+                  <path d="M7 17 17 7" /></svg
+              ></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a class="print-scene" href="#preview"
+        ><span><strong>Local services</strong>Try the preview</span></a
+      >
+      <div class="partners">
+        <span
+          ><img
+            class="mark"
+            src="brands/docker.png"
+            alt=""
+            width="24"
+            height="24"
+          />Docker</span
+        ><span
+          ><img
+            class="mark"
+            src="brands/postgres.png"
+            alt=""
+            width="24"
+            height="24"
+          />PostgreSQL</span
+        ><span
+          ><img
+            class="mark"
+            src="brands/redis.png"
+            alt=""
+            width="24"
+            height="24"
+          />Redis</span
+        ><span
+          ><img
+            class="mark"
+            src="brands/kafka.png"
+            alt=""
+            width="24"
+            height="24"
+          />Kafka</span
+        >
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="preview">
+        <div class="story">
+          <small
+            ><svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m18 16 4-4-4-4" />
+              <path d="m6 8-4 4 4 4" />
+              <path d="m14.5 4-5 16" /></svg
+            >Docker Compose · Open source</small
+          >
+          <h2>Pick a service for your next experiment</h2>
+          <p>
+            Each service lives in its own directory. Review the configuration
+            there before bringing it up, especially the exposed ports, volumes
+            and credentials.
+          </p>
+        </div>
+        <div
+          role="group"
+          class="showcase terminal"
+          aria-label="Interactive preview"
+        >
+          <div class="surface">
+            <div class="chrome">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+                <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+                <line x1="6" x2="6.01" y1="6" y2="6" />
+                <line x1="6" x2="6.01" y1="18" y2="18" /></svg
+              ><strong>Infra Lab</strong><small>Sample</small>
+            </div>
+            <div class="stage" aria-live="polite">
+              <div class="scene">
+                <small
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 19h8" />
+                    <path d="m4 17 6-6-6-6" />
+                  </svg>
+                  Database</small
+                ><b>PostgreSQL</b><code>databases/postgresql</code
+                ><code><em>$</em> docker compose up</code>
+              </div>
+              <div class="scene" hidden>
+                <small
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 19h8" />
+                    <path d="m4 17 6-6-6-6" />
+                  </svg>
+                  Cache</small
+                ><b>Redis</b><code>caches/redis</code
+                ><code><em>$</em> docker compose up</code>
+              </div>
+              <div class="scene" hidden>
+                <small
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 19h8" />
+                    <path d="m4 17 6-6-6-6" />
+                  </svg>
+                  Queue</small
+                ><b>Kafka</b><code>messaging-queues/kafka</code
+                ><code><em>$</em> docker compose up</code>
+              </div>
+            </div>
+            <div class="switch" role="group" aria-label="Preview options">
+              <button aria-pressed="true">Database</button
+              ><button aria-pressed="false">Cache</button
+              ><button aria-pressed="false">Queue</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <section id="examples">
+        <div>
+          <h2>Walkthrough</h2>
+          <div class="choices" role="group" aria-label="Examples">
+            <button aria-controls="panel-0" aria-pressed="true">Database</button
+            ><button aria-controls="panel-1" aria-pressed="false">Cache</button
+            ><button aria-controls="panel-2" aria-pressed="false">Queue</button>
+          </div>
+        </div>
+        <div aria-live="polite" style="min-width: 0">
+          <div class="example" id="panel-0">
+            <pre><code>databases/postgresql</code></pre>
+            <p>Run PostgreSQL with pgAdmin to explore schemas and queries.</p>
+          </div>
+          <div class="example" id="panel-1" hidden>
+            <pre><code>caches/redis</code></pre>
+            <p>Try a local Redis instance for short-lived application data.</p>
+          </div>
+          <div class="example" id="panel-2" hidden>
+            <pre><code>messaging-queues/kafka</code></pre>
+            <p>Test a producer and consumer against a local message broker.</p>
+          </div>
+        </div>
+      </section>
+      <section id="setup">
+        <div>
+          <h2>Get started</h2>
+          <p>
+            Install Docker Compose and clone the repository. Review the service
+            configuration and change default credentials before use. Keep
+            development services local.
+          </p>
+        </div>
+        <div class="install">
+          <pre><code>cd databases/postgresql
+docker compose up</code></pre>
+          <button class="copy">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+              <path
+                d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+              /></svg
+            ><span aria-live="polite">Copy</span>
+          </button>
+        </div>
+      </section>
+      <section class="notes">
+        <div>
+          <h2>Common questions</h2>
+          <a href="https://github.com/piyush-gambhir/infra-lab#readme"
+            ><svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 5v16" />
+              <path
+                d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"
+              />
+            </svg>
+            Project guide
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" /></svg
+          ></a>
+        </div>
+        <div>
+          <details>
+            <summary>
+              Can I run just one service?<svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <p>
+              Change to the service folder before running Compose. Check its
+              README for any companion services in the same file.
+            </p>
+          </details>
+          <details>
+            <summary>
+              What should I check before starting?<svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <p>
+              Run docker compose config to inspect the resolved configuration.
+              Check port collisions and replace defaults before sharing a
+              network.
+            </p>
+          </details>
+          <details>
+            <summary>
+              How do I stop a stack?<svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <p>
+              Run docker compose down in the same directory. Keep named volumes
+              if the data needs to survive the next start.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a href="#top" class="brand"
+          ><svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+            <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+            <line x1="6" x2="6.01" y1="6" y2="6" />
+            <line x1="6" x2="6.01" y1="18" y2="18" /></svg
+          >Infra Lab</a
+        ><a href="https://github.com/piyush-gambhir/infra-lab#readme"
+          >Documentation</a
+        ><a href="https://github.com/piyush-gambhir/infra-lab/issues"
+          >Issues
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M7 7h10v10" />
+            <path d="M7 17 17 7" /></svg
+        ></a>
+      </div>
+      <div class="credit">
+        Independent project. Product names and logos belong to their respective
+        owners. <a href="brands/sources.md">Logo sources</a>
+      </div>
+    </footer>
+  </body>
+</html>
